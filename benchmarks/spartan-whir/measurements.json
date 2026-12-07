@@ -1,0 +1,774 @@
+{
+  "machine": "Apple M3 Max, 16 CPU cores, 48 GB RAM",
+  "leanvm_revision": "fb0909d0dc3ab4cffd1910c065998effd44a5ee3",
+  "direct_sparse": [
+    {
+      "scope": "Synthetic fixed-key RSA-2048/SHA-256 header, Spartan-WHIR DirectSparse only",
+      "host": "Darwin arm64",
+      "spartan_revision": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3",
+      "circom_revision": "bb7ae6d406debbfe8afc68305cbd6106fda945bc",
+      "rayon_threads": 4,
+      "signed_header_bytes": 128,
+      "fixture_sha256": "edb9d687d7eabe2967d3d3081f5cc0958641ea3a9a93c7fcea9855ba50aa6326",
+      "non-linear constraints": 570027,
+      "linear constraints": 27602,
+      "wires": 588974,
+      "compile": {
+        "seconds": 12.725,
+        "peak_rss_bytes": 1962098688
+      },
+      "build_witness": {
+        "seconds": 6.793,
+        "peak_rss_bytes": 400195584
+      },
+      "witness": {
+        "seconds": 1.043,
+        "peak_rss_bytes": 19759104
+      },
+      "setup": {
+        "seconds": 0.694,
+        "peak_rss_bytes": 655212544
+      },
+      "prove": [
+        {
+          "seconds": 0.265,
+          "peak_rss_bytes": 495190016
+        },
+        {
+          "seconds": 0.263,
+          "peak_rss_bytes": 495304704
+        },
+        {
+          "seconds": 0.255,
+          "peak_rss_bytes": 495616000
+        }
+      ],
+      "native_verify": [
+        {
+          "seconds": 0.308,
+          "peak_rss_bytes": 167002112
+        },
+        {
+          "seconds": 0.309,
+          "peak_rss_bytes": 166969344
+        },
+        {
+          "seconds": 0.306,
+          "peak_rss_bytes": 167002112
+        }
+      ],
+      "inner_proof_bytes": [
+        1226332,
+        1226140,
+        1227612
+      ],
+      "proving_key_bytes": 125715795,
+      "invalid_challenge_rejected": true,
+      "invalid_signature_rejected": true
+    },
+    {
+      "scope": "Synthetic fixed-key RSA-2048/SHA-256 header, Spartan-WHIR DirectSparse only",
+      "host": "Darwin arm64",
+      "spartan_revision": "14d6da4211eda59e65cfd0af5e2dcd89d523edc3",
+      "circom_revision": "bb7ae6d406debbfe8afc68305cbd6106fda945bc",
+      "rayon_threads": 4,
+      "signed_header_bytes": 1024,
+      "fixture_sha256": "edb9d687d7eabe2967d3d3081f5cc0958641ea3a9a93c7fcea9855ba50aa6326",
+      "non-linear constraints": 836363,
+      "linear constraints": 63218,
+      "wires": 878606,
+      "compile": {
+        "seconds": 20.529,
+        "peak_rss_bytes": 5540397056
+      },
+      "build_witness": {
+        "seconds": 6.99,
+        "peak_rss_bytes": 393314304
+      },
+      "witness": {
+        "seconds": 0.328,
+        "peak_rss_bytes": 38158336
+      },
+      "setup": {
+        "seconds": 0.651,
+        "peak_rss_bytes": 1066647552
+      },
+      "prove": [
+        {
+          "seconds": 0.376,
+          "peak_rss_bytes": 672497664
+        },
+        {
+          "seconds": 0.379,
+          "peak_rss_bytes": 674119680
+        },
+        {
+          "seconds": 0.371,
+          "peak_rss_bytes": 671973376
+        }
+      ],
+      "native_verify": [
+        {
+          "seconds": 0.507,
+          "peak_rss_bytes": 231227392
+        },
+        {
+          "seconds": 0.498,
+          "peak_rss_bytes": 231260160
+        },
+        {
+          "seconds": 0.499,
+          "peak_rss_bytes": 231440384
+        }
+      ],
+      "inner_proof_bytes": [
+        1227900,
+        1228668,
+        1228828
+      ],
+      "proving_key_bytes": 212425635,
+      "invalid_challenge_rejected": true,
+      "invalid_signature_rejected": true
+    }
+  ],
+  "rsa_spark": {
+    "normal": {
+      "export": {
+        "client-0": {
+          "seconds": 13.133,
+          "peak_rss_bytes": 3685646336
+        },
+        "client-1": {
+          "seconds": 12.785,
+          "peak_rss_bytes": 3704029184
+        }
+      },
+      "client_proofs": [
+        {
+          "shape": {
+            "constraints": 597629,
+            "matrix_nonzeros": 3142880,
+            "public_inputs": 32,
+            "variables": 588941
+          },
+          "diagnostic_times_ms": {
+            "circuit_and_input_preparation": 110.233958,
+            "prove": 2163.3226250000002,
+            "setup": 2106.692458,
+            "verify": 58.643208
+          },
+          "table_metadata": {
+            "layout": "SharedUnion",
+            "row_memory_size": 1048576,
+            "col_memory_size": 2097152,
+            "value_domain_size": 4194304,
+            "matrix_nnz_padded": 2097152
+          },
+          "guest_input_bytes": 4194304,
+          "canonical_guest_words": 527627
+        },
+        {
+          "shape": {
+            "constraints": 597629,
+            "matrix_nonzeros": 3142880,
+            "public_inputs": 32,
+            "variables": 588941
+          },
+          "diagnostic_times_ms": {
+            "circuit_and_input_preparation": 88.629333,
+            "prove": 2134.871458,
+            "setup": 2166.0253749999997,
+            "verify": 56.930583999999996
+          },
+          "table_metadata": {
+            "layout": "SharedUnion",
+            "row_memory_size": 1048576,
+            "col_memory_size": 2097152,
+            "value_domain_size": 4194304,
+            "matrix_nnz_padded": 2097152
+          },
+          "guest_input_bytes": 4194304,
+          "canonical_guest_words": 528219
+        }
+      ],
+      "leanvm_rejection": "unsupported SPARK table geometry or separate audit"
+    },
+    "aligned": {
+      "export": {
+        "aligned_rows": true,
+        "aligned-client-0": {
+          "seconds": 13.794,
+          "peak_rss_bytes": 3762405376
+        },
+        "aligned-client-1": {
+          "seconds": 12.815,
+          "peak_rss_bytes": 3790520320
+        }
+      },
+      "client_proofs": [
+        {
+          "shape": {
+            "constraints": 597629,
+            "matrix_nonzeros": 3170482,
+            "public_inputs": 32,
+            "variables": 588941
+          },
+          "diagnostic_times_ms": {
+            "circuit_and_input_preparation": 172.164625,
+            "prove": 2143.5995829999997,
+            "setup": 2125.8082090000003,
+            "verify": 56.503375
+          },
+          "table_metadata": {
+            "layout": "SharedUnion",
+            "row_memory_size": 1048576,
+            "col_memory_size": 2097152,
+            "value_domain_size": 4194304,
+            "matrix_nnz_padded": 4194304
+          },
+          "guest_input_bytes": 4194304,
+          "canonical_guest_words": 527811
+        },
+        {
+          "shape": {
+            "constraints": 597629,
+            "matrix_nonzeros": 3170482,
+            "public_inputs": 32,
+            "variables": 588941
+          },
+          "diagnostic_times_ms": {
+            "circuit_and_input_preparation": 144.293042,
+            "prove": 2149.29125,
+            "setup": 2113.757792,
+            "verify": 57.305875
+          },
+          "table_metadata": {
+            "layout": "SharedUnion",
+            "row_memory_size": 1048576,
+            "col_memory_size": 2097152,
+            "value_domain_size": 4194304,
+            "matrix_nnz_padded": 4194304
+          },
+          "guest_input_bytes": 4194304,
+          "canonical_guest_words": 527723
+        }
+      ],
+      "recursion": {
+        "complete": true,
+        "effective_threads": 16,
+        "per_proving_operation_limit_seconds": 90,
+        "total_leanvm_proving_ms": 71770.173249,
+        "native_verification": "passed at all five LeanVM proofs",
+        "negative_checks": [
+          "changed application root rejected",
+          "changed original program evaluation rejected",
+          "wrong terminal profile rejected",
+          "wrong fixed-program commitment rejected"
+        ],
+        "guest_mutations": [
+          {
+            "name": "changed_public_input",
+            "status": "rejected"
+          },
+          {
+            "name": "changed_application_mask_commitment",
+            "status": "rejected"
+          },
+          {
+            "name": "changed_spark_product_sumcheck",
+            "status": "rejected"
+          },
+          {
+            "name": "changed_spark_fixed_opening",
+            "status": "rejected"
+          },
+          {
+            "name": "changed_spark_read_opening",
+            "status": "rejected"
+          },
+          {
+            "name": "changed_hiding_whir_relation",
+            "status": "rejected"
+          },
+          {
+            "name": "changed_relation_sumcheck",
+            "status": "rejected"
+          },
+          {
+            "name": "changed_code_switch_commitment",
+            "status": "rejected"
+          },
+          {
+            "name": "changed_code_switch_opening",
+            "status": "rejected"
+          },
+          {
+            "name": "changed_mask_reveal",
+            "status": "rejected"
+          },
+          {
+            "name": "changed_mask_opening",
+            "status": "rejected"
+          },
+          {
+            "name": "changed_source_opening",
+            "status": "rejected"
+          },
+          {
+            "name": "wrong_version",
+            "status": "rejected"
+          },
+          {
+            "name": "wrong_hash_profile",
+            "status": "rejected"
+          },
+          {
+            "name": "wrong_matrix_closing",
+            "status": "rejected"
+          },
+          {
+            "name": "trailing_word",
+            "status": "rejected"
+          },
+          {
+            "name": "wrong_total_words",
+            "status": "rejected"
+          }
+        ],
+        "layers": [
+          {
+            "layer": "direct_left",
+            "native_verification": "passed",
+            "process_peak_rss_bytes": 14168653824,
+            "proof_bytes": 268500,
+            "proving_ms": 20903.144042,
+            "verification_ms": 35.124791
+          },
+          {
+            "layer": "direct_right",
+            "native_verification": "passed",
+            "process_peak_rss_bytes": 15399698432,
+            "proof_bytes": 267597,
+            "proving_ms": 19153.904541,
+            "verification_ms": 35.515792
+          },
+          {
+            "layer": "lift_left",
+            "native_verification": "passed",
+            "process_peak_rss_bytes": 15399698432,
+            "proof_bytes": 110656,
+            "proving_ms": 6300.549041,
+            "verification_ms": 24.302958
+          },
+          {
+            "layer": "lift_right",
+            "native_verification": "passed",
+            "process_peak_rss_bytes": 15399698432,
+            "proof_bytes": 110201,
+            "proving_ms": 5078.3240000000005,
+            "verification_ms": 24.763792
+          },
+          {
+            "layer": "binary_root_grouped_logup",
+            "native_verification": "passed",
+            "process_peak_rss_bytes": 15399698432,
+            "proof_bytes": 116262,
+            "proving_ms": 20334.251625,
+            "verification_ms": 20.058875
+          }
+        ]
+      },
+      "proving_progress": [
+        "starting direct_left",
+        "finished direct_left: 20903.144 ms",
+        "starting direct_right",
+        "finished direct_right: 19153.905 ms",
+        "starting lift_left",
+        "finished lift_left: 6300.549 ms",
+        "starting lift_right",
+        "finished lift_right: 5078.324 ms",
+        "starting binary_root_grouped_logup",
+        "finished binary_root_grouped_logup: 20334.252 ms"
+      ],
+      "solidity_terminal": [
+        {
+          "scope": "LeanVM recursive fixture, without Passport enrollment",
+          "fixture": "PassportRsa128",
+          "anvil": "anvil Version: 1.9.0\nCommit SHA: 6056c5845d34205a83cf7108042adb137325c9df\nBuild Timestamp: 2026-11-02T20:16:54.701302000Z (1793650614)\nBuild Profile: dist",
+          "verifier_revision": "b82359ec98e1e3c9f6f39ebf984e7aefb0eeb9be",
+          "calldata_sha256": "5657df484406720dadee48f0db12d7b50e613bf56380abc1aee36be0d962ea72",
+          "root_profile": {
+            "first_folding_factor": 5,
+            "grinding_bits": 28,
+            "log_inv_rate": 6,
+            "max_num_variables_to_send_coeffs": 6,
+            "rs_domain_initial_reduction_factor": 1,
+            "security_bits": 100,
+            "subsequent_folding_factor": 4
+          },
+          "full_composition_security_established": false,
+          "compiler": "0.8.28+commit.7893614a",
+          "compiler_evm_version": "cancun",
+          "optimizer_runs": 200,
+          "runtime_bytes": 55963,
+          "initcode_bytes": 55989,
+          "calldata_bytes": 98052,
+          "calldata_zero_bytes": 5559,
+          "calldata_gas_at_4_16": 1502124,
+          "results": [
+            {
+              "network": "monad",
+              "deployment": {
+                "gas_estimate": 12131892,
+                "gas_limit": 12738487,
+                "gas_used": 12131892,
+                "effective_gas_price_wei": 2000000000,
+                "sender_balance_delta_wei": 25476974000000000,
+                "cost_at_100_gwei_mon_if_charged_limit": 1.2738487
+              },
+              "verification": {
+                "gas_estimate": 10378878,
+                "gas_limit": 10897822,
+                "gas_used": 10378878,
+                "effective_gas_price_wei": 1976099100,
+                "sender_balance_delta_wei": 21535176246160200,
+                "cost_at_100_gwei_mon_if_charged_limit": 1.0897822
+              },
+              "changed_proof_rejected": true
+            }
+          ]
+        },
+        {
+          "scope": "LeanVM recursive fixture, without Passport enrollment",
+          "fixture": "PassportRsa128",
+          "anvil": "anvil Version: 1.9.0\nCommit SHA: 6056c5845d34205a83cf7108042adb137325c9df\nBuild Timestamp: 2026-11-02T20:16:54.701302000Z (1793650614)\nBuild Profile: dist",
+          "verifier_revision": "b82359ec98e1e3c9f6f39ebf984e7aefb0eeb9be",
+          "calldata_sha256": "5657df484406720dadee48f0db12d7b50e613bf56380abc1aee36be0d962ea72",
+          "root_profile": {
+            "first_folding_factor": 5,
+            "grinding_bits": 28,
+            "log_inv_rate": 6,
+            "max_num_variables_to_send_coeffs": 6,
+            "rs_domain_initial_reduction_factor": 1,
+            "security_bits": 100,
+            "subsequent_folding_factor": 4
+          },
+          "full_composition_security_established": false,
+          "compiler": "0.8.28+commit.7893614a",
+          "compiler_evm_version": "cancun",
+          "optimizer_runs": 833,
+          "runtime_bytes": 59014,
+          "initcode_bytes": 59040,
+          "calldata_bytes": 98052,
+          "calldata_zero_bytes": 5559,
+          "calldata_gas_at_4_16": 1502124,
+          "results": [
+            {
+              "network": "monad",
+              "deployment": {
+                "gas_estimate": 12773650,
+                "gas_limit": 13412333,
+                "gas_used": 12773650,
+                "effective_gas_price_wei": 2000000000,
+                "sender_balance_delta_wei": 26824666000000000,
+                "cost_at_100_gwei_mon_if_charged_limit": 1.3412333
+              },
+              "verification": {
+                "gas_estimate": 9867941,
+                "gas_limit": 10361339,
+                "gas_used": 9867941,
+                "effective_gas_price_wei": 1981447084,
+                "sender_balance_delta_wei": 20530444947885476,
+                "cost_at_100_gwei_mon_if_charged_limit": 1.0361339
+              },
+              "changed_proof_rejected": true
+            }
+          ]
+        },
+        {
+          "scope": "LeanVM recursive fixture, without Passport enrollment",
+          "fixture": "PassportRsa128",
+          "anvil": "anvil Version: 1.9.0\nCommit SHA: 6056c5845d34205a83cf7108042adb137325c9df\nBuild Timestamp: 2026-11-02T20:16:54.701302000Z (1793650614)\nBuild Profile: dist",
+          "verifier_revision": "b82359ec98e1e3c9f6f39ebf984e7aefb0eeb9be",
+          "calldata_sha256": "5657df484406720dadee48f0db12d7b50e613bf56380abc1aee36be0d962ea72",
+          "root_profile": {
+            "first_folding_factor": 5,
+            "grinding_bits": 28,
+            "log_inv_rate": 6,
+            "max_num_variables_to_send_coeffs": 6,
+            "rs_domain_initial_reduction_factor": 1,
+            "security_bits": 100,
+            "subsequent_folding_factor": 4
+          },
+          "full_composition_security_established": false,
+          "compiler": "0.8.28+commit.7893614a",
+          "compiler_evm_version": "cancun",
+          "optimizer_runs": 10000,
+          "runtime_bytes": 93047,
+          "initcode_bytes": 93075,
+          "calldata_bytes": 98052,
+          "calldata_zero_bytes": 5559,
+          "calldata_gas_at_4_16": 1502124,
+          "results": [
+            {
+              "network": "monad",
+              "deployment": {
+                "gas_estimate": 20042411,
+                "gas_limit": 21044532,
+                "gas_used": 20042411,
+                "effective_gas_price_wei": 2000000000,
+                "sender_balance_delta_wei": 42089064000000000,
+                "cost_at_100_gwei_mon_if_charged_limit": 2.1044532
+              },
+              "verification": {
+                "gas_estimate": 10294434,
+                "gas_limit": 10809156,
+                "gas_used": 10294434,
+                "effective_gas_price_wei": 2042020091,
+                "sender_balance_delta_wei": 22072513718753196,
+                "cost_at_100_gwei_mon_if_charged_limit": 1.0809156
+              },
+              "changed_proof_rejected": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "leanvm_privacy_pools_control": {
+    "client_proofs": [
+      {
+        "shape": {
+          "constraints": 63952,
+          "matrix_nonzeros": 472110,
+          "public_inputs": 90,
+          "variables": 64436
+        },
+        "diagnostic_times_ms": {
+          "circuit_and_input_preparation": 37.811083,
+          "prove": 405.916375,
+          "setup": 323.0815,
+          "verify": 41.093708
+        },
+        "table_metadata": {
+          "layout": "SharedUnion",
+          "row_memory_size": 65536,
+          "col_memory_size": 131072,
+          "value_domain_size": 524288,
+          "matrix_nnz_padded": 524288
+        },
+        "guest_input_bytes": 4194304,
+        "canonical_guest_words": 285607
+      },
+      {
+        "shape": {
+          "constraints": 63952,
+          "matrix_nonzeros": 472110,
+          "public_inputs": 90,
+          "variables": 64436
+        },
+        "diagnostic_times_ms": {
+          "circuit_and_input_preparation": 38.368291,
+          "prove": 413.445333,
+          "setup": 330.693083,
+          "verify": 38.297833000000004
+        },
+        "table_metadata": {
+          "layout": "SharedUnion",
+          "row_memory_size": 65536,
+          "col_memory_size": 131072,
+          "value_domain_size": 524288,
+          "matrix_nnz_padded": 524288
+        },
+        "guest_input_bytes": 4194304,
+        "canonical_guest_words": 286447
+      }
+    ],
+    "recursion": {
+      "complete": true,
+      "effective_threads": 16,
+      "per_proving_operation_limit_seconds": 60,
+      "total_leanvm_proving_ms": 72097.265209,
+      "native_verification": "passed at all five LeanVM proofs",
+      "negative_checks": [
+        "changed application root rejected",
+        "changed original program evaluation rejected",
+        "wrong terminal profile rejected",
+        "wrong fixed-program commitment rejected"
+      ],
+      "guest_mutations": "not requested for this diagnostic run",
+      "layers": [
+        {
+          "layer": "direct_left",
+          "native_verification": "passed",
+          "process_peak_rss_bytes": 14393851904,
+          "proof_bytes": 268623,
+          "proving_ms": 25323.300917,
+          "verification_ms": 36.187083
+        },
+        {
+          "layer": "direct_right",
+          "native_verification": "passed",
+          "process_peak_rss_bytes": 14977728512,
+          "proof_bytes": 266398,
+          "proving_ms": 20930.235542,
+          "verification_ms": 35.000167
+        },
+        {
+          "layer": "lift_left",
+          "native_verification": "passed",
+          "process_peak_rss_bytes": 14977728512,
+          "proof_bytes": 110899,
+          "proving_ms": 5286.695625,
+          "verification_ms": 24.351959
+        },
+        {
+          "layer": "lift_right",
+          "native_verification": "passed",
+          "process_peak_rss_bytes": 14977728512,
+          "proof_bytes": 110691,
+          "proving_ms": 5131.959667,
+          "verification_ms": 23.770042
+        },
+        {
+          "layer": "binary_root_grouped_logup",
+          "native_verification": "passed",
+          "process_peak_rss_bytes": 14977728512,
+          "proof_bytes": 116301,
+          "proving_ms": 15425.073458,
+          "verification_ms": 19.405208000000002
+        }
+      ]
+    }
+  },
+  "solidity_terminal": [
+    {
+      "scope": "Upstream LeanVM recursive fixture, without Passport enrollment",
+      "anvil": "anvil Version: 1.9.0\nCommit SHA: 6056c5845d34205a83cf7108042adb137325c9df\nBuild Timestamp: 2026-11-02T20:16:54.701302000Z (1793650614)\nBuild Profile: dist",
+      "verifier_revision": "b82359ec98e1e3c9f6f39ebf984e7aefb0eeb9be",
+      "calldata_sha256": "4b19f1f09184bd014167f9a418a868a8c0f07e757785a63d38fde61ee5b61092",
+      "compiler": "0.8.28+commit.7893614a",
+      "compiler_evm_version": "cancun",
+      "optimizer_runs": 200,
+      "runtime_bytes": 55963,
+      "initcode_bytes": 55989,
+      "calldata_bytes": 99044,
+      "calldata_zero_bytes": 5539,
+      "calldata_gas_at_4_16": 1518236,
+      "results": [
+        {
+          "network": "monad",
+          "deployment": {
+            "gas_estimate": 12131868,
+            "gas_limit": 12738462,
+            "gas_used": 12131868,
+            "effective_gas_price_wei": 2000000000,
+            "sender_balance_delta_wei": 25476924000000000,
+            "cost_at_100_gwei_mon_if_charged_limit": 1.2738462
+          },
+          "verification": {
+            "gas_estimate": 10397465,
+            "gas_limit": 10917339,
+            "gas_used": 10397465,
+            "effective_gas_price_wei": 1976098900,
+            "sender_balance_delta_wei": 21573741588827100,
+            "cost_at_100_gwei_mon_if_charged_limit": 1.0917339
+          },
+          "changed_proof_rejected": true
+        }
+      ]
+    },
+    {
+      "scope": "Upstream LeanVM recursive fixture, without Passport enrollment",
+      "anvil": "anvil Version: 1.9.0\nCommit SHA: 6056c5845d34205a83cf7108042adb137325c9df\nBuild Timestamp: 2026-11-02T20:16:54.701302000Z (1793650614)\nBuild Profile: dist",
+      "verifier_revision": "b82359ec98e1e3c9f6f39ebf984e7aefb0eeb9be",
+      "calldata_sha256": "4b19f1f09184bd014167f9a418a868a8c0f07e757785a63d38fde61ee5b61092",
+      "compiler": "0.8.28+commit.7893614a",
+      "compiler_evm_version": "cancun",
+      "optimizer_runs": 833,
+      "runtime_bytes": 59014,
+      "initcode_bytes": 59040,
+      "calldata_bytes": 99044,
+      "calldata_zero_bytes": 5539,
+      "calldata_gas_at_4_16": 1518236,
+      "results": [
+        {
+          "network": "monad",
+          "deployment": {
+            "gas_estimate": 12773614,
+            "gas_limit": 13412295,
+            "gas_used": 12773614,
+            "effective_gas_price_wei": 2000000000,
+            "sender_balance_delta_wei": 26824590000000000,
+            "cost_at_100_gwei_mon_if_charged_limit": 1.3412295
+          },
+          "verification": {
+            "gas_estimate": 9886528,
+            "gas_limit": 10380855,
+            "gas_used": 9886528,
+            "effective_gas_price_wei": 1981446784,
+            "sender_balance_delta_wei": 20569111754920320,
+            "cost_at_100_gwei_mon_if_charged_limit": 1.0380855
+          },
+          "changed_proof_rejected": true
+        },
+        {
+          "network": "ethereum",
+          "deployment": {
+            "gas_estimate": 12784914,
+            "gas_limit": 13424160,
+            "gas_used": 12784914,
+            "effective_gas_price_wei": 2000000000,
+            "sender_balance_delta_wei": 25569828000000000,
+            "cost_at_100_gwei_mon_if_charged_limit": 1.342416
+          },
+          "verification": {
+            "gas_estimate": 10032238,
+            "gas_limit": 10533850,
+            "gas_used": 10032238,
+            "effective_gas_price_wei": 1981540950,
+            "sender_balance_delta_wei": 19879290417146100,
+            "cost_at_100_gwei_mon_if_charged_limit": 1.053385
+          },
+          "changed_proof_rejected": true
+        }
+      ]
+    },
+    {
+      "scope": "Upstream LeanVM recursive fixture, without Passport enrollment",
+      "anvil": "anvil Version: 1.9.0\nCommit SHA: 6056c5845d34205a83cf7108042adb137325c9df\nBuild Timestamp: 2026-11-02T20:16:54.701302000Z (1793650614)\nBuild Profile: dist",
+      "verifier_revision": "b82359ec98e1e3c9f6f39ebf984e7aefb0eeb9be",
+      "calldata_sha256": "4b19f1f09184bd014167f9a418a868a8c0f07e757785a63d38fde61ee5b61092",
+      "compiler": "0.8.28+commit.7893614a",
+      "compiler_evm_version": "cancun",
+      "optimizer_runs": 10000,
+      "runtime_bytes": 93047,
+      "initcode_bytes": 93075,
+      "calldata_bytes": 99044,
+      "calldata_zero_bytes": 5539,
+      "calldata_gas_at_4_16": 1518236,
+      "results": [
+        {
+          "network": "monad",
+          "deployment": {
+            "gas_estimate": 20042375,
+            "gas_limit": 21044494,
+            "gas_used": 20042375,
+            "effective_gas_price_wei": 2000000000,
+            "sender_balance_delta_wei": 42088988000000000,
+            "cost_at_100_gwei_mon_if_charged_limit": 2.1044494
+          },
+          "verification": {
+            "gas_estimate": 10313057,
+            "gas_limit": 10828710,
+            "gas_used": 10313057,
+            "effective_gas_price_wei": 2042019791,
+            "sender_balance_delta_wei": 22112440130999610,
+            "cost_at_100_gwei_mon_if_charged_limit": 1.082871
+          },
+          "changed_proof_rejected": true
+        }
+      ]
+    }
+  ]
+}
