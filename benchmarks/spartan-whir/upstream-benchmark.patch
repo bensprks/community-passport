@@ -1,0 +1,169 @@
+diff --git a/examples/end_to_end.rs b/examples/end_to_end.rs
+index 71d195b..48df969 100644
+--- a/examples/end_to_end.rs
++++ b/examples/end_to_end.rs
+@@ -118,9 +118,11 @@ fn verify(
+     verifying_key_path: &Path,
+     public_inputs_path: &Path,
+     proof_path: &Path,
+ ) -> Result<(), Box<dyn Error>> {
+-    let verifying_key: VerifyingKey = read_artifact(verifying_key_path, MAX_VERIFYING_KEY_BYTES)?;
++    let mut verifying_key: VerifyingKey =
++        read_artifact(verifying_key_path, MAX_VERIFYING_KEY_BYTES)?;
++    verifying_key.authenticate().map_err(protocol_error)?;
+     let expected_public_inputs: PublicInputs =
+         read_artifact(public_inputs_path, MAX_PUBLIC_INPUT_BYTES)?;
+     let proof: Proof = read_artifact(proof_path, MAX_PROOF_BYTES)?;
+     verifying_key
+diff --git a/src/bin/leanvm-full-zk-spark-fixture.rs b/src/bin/leanvm-full-zk-spark-fixture.rs
+index 60ce585..65a0e8c 100644
+--- a/src/bin/leanvm-full-zk-spark-fixture.rs
++++ b/src/bin/leanvm-full-zk-spark-fixture.rs
+@@ -90,10 +90,20 @@ fn run() -> Result<(), Box<dyn Error>> {
+     let output = args.next().map(PathBuf::from).unwrap_or_else(|| usage());
+     let mut circuit = String::from("sha256");
+     let mut sample = 0_u64;
+     let mut setup_config_path = None;
++    let mut r1cs_path = None;
++    let mut witness_path = None;
++    let mut align_rows = false;
+     while let Some(argument) = args.next() {
+         match argument.to_str() {
++            Some("--align-rows") => align_rows = true,
++            Some("--r1cs") => {
++                r1cs_path = Some(args.next().map(PathBuf::from).unwrap_or_else(|| usage()));
++            }
++            Some("--witness") => {
++                witness_path = Some(args.next().map(PathBuf::from).unwrap_or_else(|| usage()));
++            }
+             Some("--circuit") => {
+                 circuit = args
+                     .next()
+                     .and_then(|value| value.into_string().ok())
+@@ -111,12 +121,32 @@ fn run() -> Result<(), Box<dyn Error>> {
+             }
+             _ => usage(),
+         }
+     }
++    if circuit != "passport-rsa" && (r1cs_path.is_some() || witness_path.is_some() || align_rows) {
++        return Err(io::Error::other("external R1CS files require --circuit passport-rsa").into());
++    }
+     fs::create_dir_all(&output)?;
+
+     let load_started = Instant::now();
+     let (shape, witness, public_inputs, application) = match circuit.as_str() {
++        "passport-rsa" => {
++            let r1cs_path = r1cs_path.ok_or_else(|| io::Error::other("--r1cs is required"))?;
++            let witness_path =
++                witness_path.ok_or_else(|| io::Error::other("--witness is required"))?;
++            let mut relation = spartan_whir::import_r1cs_path(&r1cs_path)?;
++            let (witness, public_inputs) =
++                spartan_whir::import_witness_path(&relation.shape, &witness_path)?;
++            if align_rows {
++                align_spark_rows(&mut relation.shape);
++            }
++            (
++                relation.shape,
++                witness,
++                public_inputs,
++                json!({"id": "passport-rsa-benchmark-v1", "aligned_rows": align_rows}),
++            )
++        }
+         "sha256" => {
+             let fixture = sha256_fixture::Sha256Fixture::load(MESSAGE_BYTES)?;
+             let message = sha256_fixture::message(MESSAGE_BYTES, usize::try_from(sample)?);
+             let input = sha256_fixture::input_binary(&message);
+@@ -157,9 +187,13 @@ fn run() -> Result<(), Box<dyn Error>> {
+                 fixture.public_inputs,
+                 application,
+             )
+         }
+-        _ => return Err(io::Error::other("--circuit must be sha256 or privacy-pools").into()),
++        _ => {
++            return Err(
++                io::Error::other("--circuit must be sha256, privacy-pools or passport-rsa").into(),
++            )
++        }
+     };
+     let preparation_elapsed = load_started.elapsed();
+     spartan_whir::validate_satisfaction(&shape, &witness, &public_inputs)?;
+     let relation_digest = spartan_whir::canonical_r1cs_relation_digest(
+@@ -232,9 +266,16 @@ fn run() -> Result<(), Box<dyn Error>> {
+
+     let prove_started = Instant::now();
+     let mut prover_challenger = poseidon_zk_challenger();
+     let proof_seed = PROOF_SEED.wrapping_add(sample);
+-    let mut rng = StdRng::seed_from_u64(proof_seed);
++    let mut rng = if circuit == "passport-rsa" {
++        use rand::TryRng;
++        let mut seed = [0_u8; 32];
++        rand::rngs::SysRng.try_fill_bytes(&mut seed)?;
++        StdRng::from_seed(seed)
++    } else {
++        StdRng::seed_from_u64(proof_seed)
++    };
+     let (instance, proof) = PoseidonZkSpartanProtocol::<QuinticExtension>::prove_with_rng(
+         &pk,
+         &public_inputs,
+         &witness,
+@@ -322,9 +363,9 @@ fn run() -> Result<(), Box<dyn Error>> {
+         "matrix_closing": "spark",
+         "extension": "X^5 + X^2 - 1",
+         "extension_degree": 5,
+         "sample_index": sample,
+-        "proof_seed": proof_seed,
++        "proof_seed": (circuit != "passport-rsa").then_some(proof_seed),
+         "relation_digest": relation_digest,
+         "raw_shape": {
+             "constraints": shape.num_cons,
+             "variables": shape.num_vars,
+@@ -375,8 +416,38 @@ fn run() -> Result<(), Box<dyn Error>> {
+     );
+     Ok(())
+ }
+
++// Preserve each equation while putting the denser operand in A. A linear
++// row 0 = C becomes C * 1 = 0, using the importer's constant-one column.
++fn align_spark_rows(shape: &mut R1csShape<spartan_whir::engine::F>) {
++    let sources = [&shape.a.entries, &shape.b.entries, &shape.c.entries];
++    let mut offsets = [0; 3];
++    let mut aligned = [Vec::new(), Vec::new(), Vec::new()];
++    for row in 0..shape.num_cons {
++        let [a, b, c] = std::array::from_fn(|matrix| {
++            let remaining = &sources[matrix][offsets[matrix]..];
++            let end = remaining.partition_point(|entry| entry.row == row);
++            offsets[matrix] += end;
++            &remaining[..end]
++        });
++        if (a.is_empty() || b.is_empty()) && !c.is_empty() {
++            aligned[0].extend_from_slice(c);
++            aligned[1].push(spartan_whir::SparseMatEntry {
++                row,
++                col: shape.num_vars,
++                val: spartan_whir::engine::F::ONE,
++            });
++        } else {
++            let (left, right) = if a.len() >= b.len() { (a, b) } else { (b, a) };
++            aligned[0].extend_from_slice(left);
++            aligned[1].extend_from_slice(right);
++            aligned[2].extend_from_slice(c);
++        }
++    }
++    [shape.a.entries, shape.b.entries, shape.c.entries] = aligned;
++}
++
+ fn production_spark_config(
+     shape: &R1csShape<spartan_whir::engine::F>,
+ ) -> Result<PoseidonZkSetupConfig, Box<dyn Error>> {
+     let tables = preprocess_spark_tables(shape).map_err(protocol_error)?;
+@@ -1138,9 +1209,9 @@ fn artifact(output: &Path, path: &Path) -> Result<Artifact, Box<dyn Error>> {
+     })
+ }
+
+ fn usage() -> ! {
+-    eprintln!("usage: leanvm-full-zk-spark-fixture <output-directory> [--circuit sha256|privacy-pools] [--sample N] [--setup-config JSON]");
++    eprintln!("usage: leanvm-full-zk-spark-fixture <output-directory> [--circuit sha256|privacy-pools|passport-rsa] [--sample N] [--setup-config JSON] [--r1cs PATH --witness PATH [--align-rows]]");
+     process::exit(2)
+ }
+
+ fn protocol_error(error: spartan_whir::SpartanWhirError) -> io::Error {
